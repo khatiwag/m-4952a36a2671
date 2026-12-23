@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>For Kriti</title>
+<meta name="robots" content="noindex, nofollow">
+<style>
+  :root {
+    --bg: #fdf6ee;
+    --card: #ffffff;
+    --text: #3a2a22;
+    --muted: #8a7468;
+    --accent: #b5483a;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #1f1815;
+      --card: #2a201c;
+      --text: #f4e9e1;
+      --muted: #b8a397;
+      --accent: #e27a68;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #1f1815;
+    --card: #2a201c;
+    --text: #f4e9e1;
+    --muted: #b8a397;
+    --accent: #e27a68;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  :root {
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: Georgia, "Times New Roman", serif;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px 16px;
+    -webkit-text-size-adjust: 100%;
+  }
+  @media (max-width: 480px) {
+    h1 { font-size: 22px; }
+    p { font-size: 16px; }
+    .card { padding: 28px 20px; }
+    button, .btn { width: 100%; padding: 14px 20px; }
+  }
+  .wrap { width: 100%; max-width: 600px; text-align: center; }
+  .card {
+    background: var(--card);
+    border-radius: 16px;
+    padding: 36px 28px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+  }
+  .hidden { display: none; }
+  h1 { font-weight: normal; font-size: 26px; margin: 0 0 16px; }
+  p { font-size: 18px; line-height: 1.6; margin: 0 0 20px; }
+  .muted { color: var(--muted); font-size: 15px; }
+  button, .btn {
+    display: inline-block;
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    border-radius: 999px;
+    padding: 12px 28px;
+    font-size: 16px;
+    font-family: inherit;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  button:hover, .btn:hover { opacity: 0.9; }
+  video { width: 100%; border-radius: 12px; margin-bottom: 20px; }
+  .letter-frame { width: 100%; height: 70vh; border: none; border-radius: 12px; margin-bottom: 16px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- Step 1: Playful warning -->
+  <div class="card" id="warning">
+    <h1>Warning!</h1>
+    <p>Once you continue, there is no going back. Blah blah blah, no skipping ahead, no peeking at the end.</p>
+    <p>When you're ready, click continue. Something made just for you is waiting on the other side.</p>
+    <button type="button" id="agreeBtn">I agree, continue</button>
+  </div>
+
+  <!-- Step 2: Video -->
+  <div class="card hidden" id="videoStep">
+    <h1>Press play</h1>
+    <video id="videoPlayer" controls playsinline preload="metadata">
+      <source src="video.mp4" type="video/mp4">
+      Your browser can't play this video.
+    </video>
+    <p class="muted">When it ends, you'll find the letter next.</p>
+    <button type="button" id="toLetterBtn">Continue to the letter</button>
+  </div>
+
+  <!-- Step 3: Letter -->
+  <div class="card hidden" id="letterStep">
+    <h1>Your letter</h1>
+    <img src="letter.jpg" alt="Handwritten letter" style="width:100%;border-radius:12px;margin-bottom:20px;">
+    <a class="btn" href="letter.jpg" target="_blank" rel="noopener">Open the letter full size</a>
+    <p class="muted" style="margin-top:20px;">Take your time with it.</p>
+  </div>
+
+</div>
+
+<script>
+  const warning = document.getElementById("warning");
+  const videoStep = document.getElementById("videoStep");
+  const letterStep = document.getElementById("letterStep");
+  const videoPlayer = document.getElementById("videoPlayer");
+
+  document.getElementById("agreeBtn").addEventListener("click", () => {
+    warning.classList.add("hidden");
+    videoStep.classList.remove("hidden");
+  });
+
+  document.getElementById("toLetterBtn").addEventListener("click", () => {
+    videoPlayer.pause();
+    videoStep.classList.add("hidden");
+    letterStep.classList.remove("hidden");
+  });
+</script>
+</body>
+</html>
